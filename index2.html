@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Алексей Новицкий — Резюме / Resume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+    :root{
+      --bg:#1a1a2e;
+      --card:#16213e;
+      --accent:#00f5c0;
+      --accent2:#3498db;
+      --text:#e0e0e0;
+      --muted:#a0a0c0;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Inter',system-ui,Arial;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      justify-content:center;
+      padding:16px;
+      min-height:100vh;
+    }
+
+    .card{
+      width:100%;
+      max-width:920px;
+      background:var(--card);
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 8px 10px 30px rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    header{text-align:center;margin-bottom:22px}
+    .photo{
+      width:120px;height:120px;border-radius:50%;object-fit:cover;
+      border:4px solid var(--accent);
+      box-shadow:0 0 18px rgba(0,245,192,0.25);
+      margin:0 auto 12px;
+    }
+    h1{font-size:24px;margin-bottom:6px}
+    .lang-toggle{display:inline-flex;gap:8px;margin-bottom:8px}
+    .lang-btn{background:#fff;color:#111;border-radius:6px;padding:6px 10px;font-weight:700;cursor:pointer;border:none}
+    .lang-btn.inactive{opacity:0.6}
+    .subtitle{color:var(--accent);margin-bottom:6px;font-weight:600; min-height:26px}
+    .cursor{display:inline-block;width:8px;height:1.05rem;background:var(--accent);vertical-align:middle;margin-left:6px;animation:blink 1s infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .section{margin-bottom:18px}
+    .section h2{font-size:18px;color:#fff;margin-bottom:10px;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:6px}
+    p{color:var(--muted);line-height:1.6;margin-top:8px}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:flex-start}
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,245,192,0.06);
+      color:var(--accent);
+      padding:8px 12px;
+      border-radius:18px;
+      border:1px solid rgba(0,245,192,0.12);
+      font-weight:600;
+      max-width:100%;
+      white-space:normal;
+      word-break:break-word;
+    }
+
+    /* Make hobbies tags green like languages */
+    .hobbies .tag{
+      background:rgba(0,245,192,0.06);
+      color:var(--accent);
+      border:1px solid rgba(0,245,192,0.12);
+    }
+
+    /* Timeline / experience */
+    .timeline{padding-left:28px;position:relative}
+    .timeline:before{content:'';position:absolute;left:12px;top:4px;bottom:4px;width:2px;background:rgba(255,255,255,0.04)}
+    .item{position:relative;margin-bottom:20px}
+    .item:before{content:'';position:absolute;left:-18px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
+    .company{color:var(--accent2);font-weight:700}
+    .period{color:var(--muted);font-size:0.92rem;margin:6px 0}
+    ul{color:var(--muted);margin-top:6px;padding-left:18px}
+    li{margin-bottom:8px}
+
+    /* Portfolio */
+    .portfolio{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+    @media(max-width:800px){.portfolio{grid-template-columns:1fr}}
+    .p-item{aspect-ratio:16/10;border-radius:10px;background:#2b2b3a;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer}
+    .p-item .overlay{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);display:flex;align-items:flex-end;padding:12px}
+    .p-item h5{color:#fff;margin:0;transform:translateY(10px);opacity:0;transition:all .2s}
+    .p-item:hover h5{transform:translateY(0);opacity:1}
+
+    /* Contacts */
+    .contacts{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      background:var(--accent);
+      color:#111;
+      padding:10px 18px;
+      border-radius:28px;
+      font-weight:800;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:120px;
+      max-width:320px;
+      word-break:break-word;
+    }
+
+    .conferences ul{margin-top:8px;padding-left:18px;color:var(--muted)}
+    footer{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
+
+    /* language visibility by class .active */
+    .lang-ru, .lang-en { display: none; }
+    .lang-ru.active, .lang-en.active { display: block; }
+
+    /* --- MOBILE TWEAKS --- */
+    @media (max-width: 480px) {
+      .card { padding:18px; border-radius:12px; }
+      .photo { width:96px; height:96px; border-width:3px; }
+      h1 { font-size:20px; }
+      .section { margin-bottom:14px; }
+      .section h2 { font-size:16px; }
+      .skills { gap:10px; align-items:flex-start; }
+      .tag {
+        padding:10px 12px;
+        font-size:15px;
+        border-radius:14px;
+        max-width: calc(100% - 8px);
+      }
+      /* stack contacts vertically on small screens */
+      .contacts { flex-direction:column; align-items:center; gap:10px; }
+      .btn { width:100%; max-width:520px; padding:12px 14px; font-size:15px; border-radius:14px; }
+      .timeline { padding-left:18px; }
+      .timeline:before { left:8px; }
+      .item:before { left:-14px; }
+      .subtitle { min-height:28px } /* keep space for typing */
+    }
+
+    /* extra-tight screens */
+    @media (max-width: 360px) {
+      .tag { font-size:14px; padding:8px 10px; }
+      .btn { font-size:14px; padding:10px 12px; }
+      .photo { width:84px; height:84px; }
+      h1 { font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <header>
+      <img src="profile-photo.jpg" alt="Фото Алексей Новицкий" class="photo">
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px" class="lang-toggle" aria-hidden="false">
+        <button class="lang-btn" id="btn-ru" aria-pressed="true">RU</button>
+        <button class="lang-btn inactive" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+
+      <h1 class="lang-ru active">Алексей Новицкий</h1>
+      <h1 class="lang-en">Alexey Novitsky</h1>
+
+      <!-- typing subtitles (RU/EN) -->
+      <div id="job-title-ru" class="subtitle lang-ru active" aria-live="polite"></div>
+      <div id="job-title-en" class="subtitle lang-en" aria-live="polite"></div>
+    </header>
+
+    <!-- PROFILE -->
+    <section class="section">
+      <h2 class="lang-ru active">Профиль</h2>
+      <h2 class="lang-en">Profile</h2>
+
+      <div class="lang-ru active">
+        <p>Руководитель направлений эквайринга и платёжной инфраструктуры с <strong>14+ лет</strong> опыта (в эквайринге с 2011), в том числе <strong>4 года управленческого опыта</strong> (на руководящих позициях с марта 2021). Специализируюсь на организации и <strong>process optimization</strong> эквайрингового бизнеса, повышении эффективности и CSI, обеспечении доступности и эксплуатации POS‑терминалов и банкоматов, а также внедрении инновационных платёжных решений.</p>
+        <p style="margin-top:10px">Практически применяю <strong>Generative AI</strong> и <strong>prompt engineering</strong> (ChatGPT, Gemini, Claude, Grok, LLaMA, Deepseek); использую <strong>Python</strong> для парсинга и POC; строю <strong>Power BI</strong>-дашборды для <strong>KPI monitoring</strong> и управленческой отчётности. Разрабатываю регламенты, <strong>SLA</strong>, технические задания и бизнес‑требования.</p>
+      </div>
+
+      <div class="lang-en">
+        <p>Head of acquiring and payment infrastructure with <strong>14+ years</strong> of experience (in acquiring since 2011), including <strong>4 years of management</strong> (in leadership roles since March 2021). Specialize in organizing and <strong>process optimization</strong> of acquiring business, improving efficiency and CSI, ensuring availability and operation of POS terminals and ATMs, and implementing innovative payment solutions.</p>
+        <p style="margin-top:10px">Practically apply <strong>Generative AI</strong> and <strong>prompt engineering</strong> (ChatGPT, Gemini, Claude, Grok, LLaMA, Deepseek); use <strong>Python</strong> for parsing and POCs; build <strong>Power BI</strong> dashboards for <strong>KPI monitoring</strong> and management reporting. I develop regulations, <strong>SLA</strong>, technical specifications and business requirements.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section">
+      <h2 class="lang-ru active">Ключевые навыки</h2>
+      <h2 class="lang-en">Key skills</h2>
+
+      <div class="lang-ru active">
+        <div class="skills" aria-label="Ключевые навыки">
+          <span class="tag"><strong>POS / ATM / АДМ / SBPOS</strong></span>
+          <span class="tag"><strong>PO / PM</strong>, Agile</span>
+          <span class="tag">Платёжные системы: <strong>Белкарт, Visa, Mastercard, American Express</strong></span>
+          <span class="tag"><strong>vendor management</strong></span>
+          <span class="tag"><strong>process optimization</strong></span>
+          <span class="tag"><strong>KPI monitoring</strong></span>
+          <span class="tag"><strong>P&amp;L</strong>, оптимизация расходов</span>
+          <span class="tag"><strong>Power BI</strong> · SQL</span>
+          <span class="tag"><strong>Python</strong> (парсинг, prototyping)</span>
+          <span class="tag">Technical Specification · Business Requirements</span>
+          <span class="tag">Jira · Confluence</span>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        <div class="skills" aria-label="Key skills">
+          <span class="tag"><strong>POS / ATM / ADM / SBPOS</strong></span>
+          <span class="tag"><strong>PO / PM</strong>, Agile</span>
+          <span class="tag">Payment networks: <strong>Belkart, Visa, Mastercard, American Express</strong></span>
+          <span class="tag"><strong>vendor management</strong></span>
+          <span class="tag"><strong>process optimization</strong></span>
+          <span class="tag"><strong>KPI monitoring</strong></span>
+          <span class="tag"><strong>P&amp;L</strong>, cost optimization</span>
+          <span class="tag"><strong>Power BI</strong> · SQL</span>
+          <span class="tag"><strong>Python</strong> (parsing, prototyping)</span>
+          <span class="tag">Technical Specification · Business Requirements</span>
+          <span class="tag">Jira · Confluence</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <h2 class="lang-ru active">Опыт работы</h2>
+      <h2 class="lang-en">Experience</h2>
+
+      <div class="lang-ru active timeline" aria-label="Опыт работы">
+        <div class="item">
+          <h3>Заместитель начальника Картцентра, <span class="company">ОАО "БНБ Банк"</span></h3>
+          <div class="period">май 2023 — настоящее время</div>
+          <ul>
+            <li>Организовал работу и обеспечил функционирование сети устройств самообслуживания (банкоматы, АДМ, POS‑терминалы).</li>
+            <li>Обеспечил высокий уровень <strong>Availability</strong> и внедрил мониторинг для повышения <strong>CSI</strong>.</li>
+            <li>Проанализировал и оптимизировал затраты на содержание сети; добился снижения расходов на процессинговые услуги <strong>&gt;30%</strong>.</li>
+            <li>Инициировал и реализовал миграцию банкоматов и платежных терминалов на новый процессинг (проект по <strong>process optimization</strong>).</li>
+            <li>Разработал и внедрил <strong>Power BI</strong>-дашборд для <strong>KPI monitoring</strong> сети АТМ.</li>
+            <li>Организовал закупку банковских карт, банкоматов и сопутствующего ПО; вел <strong>vendor management</strong> и договорную работу.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3>Начальник отдела платежных решений, <span class="company">ОАО "Сбер Банк"</span></h3>
+          <div class="period">март 2021 — ноябрь 2022</div>
+          <ul>
+            <li>Управлял продуктовым направлением торгового и интернет‑эквайринга по <strong>Agile</strong>.</li>
+            <li>Разрабатывал стратегию развития, roadmap и продуктовые гипотезы.</li>
+            <li>Организовал разработку новых продуктов и операционных регламентов.</li>
+            <li>Вёл переговоры с вендорами оборудования и провайдерами интернет‑платежей (<strong>vendor management</strong>).</li>
+            <li>Участвовал в подготовке отчётности для платёжных систем и регуляторов; участвовал в управлении <strong>P&amp;L</strong>.</li>
+            <li><strong>Ключевые достижения:</strong> мобильное приложение <strong>SBPOS</strong> (дек 2021 — апр 2022); внедрение <strong>POSKassa Sigma</strong> (май 2021); запуск Nextgo N86 (июль 2022); запуск эквайринга <strong>American Express</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3>Ранний опыт</h3>
+          <div class="period">(в эквайринговом бизнесе с 2011 года)</div>
+          <ul>
+            <li>Интеграция платёжных систем; запуск эквайринга <strong>American Express</strong>.</li>
+            <li>Внедрение 3DS, CoF, рекуррентных платежей, <strong>e‑pos</strong> и split‑payments.</li>
+            <li>Управление операционными рисками и оптимизация бизнес‑процессов.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lang-en timeline">
+        <div class="item">
+          <h3>Deputy Head of Card Center, <span class="company">JSC BNB Bank</span></h3>
+          <div class="period">May 2023 — Present</div>
+          <ul>
+            <li>Organized and ensured operation of self-service device network (ATMs, ADM, POS terminals).</li>
+            <li>Maintained high <strong>Availability</strong> and implemented monitoring to improve <strong>CSI</strong>.</li>
+            <li>Analyzed and optimized network maintenance costs; achieved &gt;30% reduction in processing fees.</li>
+            <li>Initiated and executed migration of ATMs and payment terminals to a new processing center (a <strong>process optimization</strong> project).</li>
+            <li>Designed and deployed a <strong>Power BI</strong> dashboard for <strong>KPI monitoring</strong> of the ATM network.</li>
+            <li>Managed procurement of payment cards, ATMs and related software; performed <strong>vendor management</strong> and contract work.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3>Head of Payment Solutions, <span class="company">JSC Sber Bank</span></h3>
+          <div class="period">Mar 2021 — Nov 2022</div>
+          <ul>
+            <li>Managed acquiring products (retail and online) using <strong>Agile</strong> methodologies.</li>
+            <li>Developed growth strategy, roadmap and product hypotheses.</li>
+            <li>Organized development of new products and operational regulations.</li>
+            <li>Led negotiations with equipment vendors and online payment providers (<strong>vendor management</strong>).</li>
+            <li>Participated in reporting to payment systems and regulators; involved in <strong>P&amp;L</strong> management.</li>
+            <li><strong>Key achievements:</strong> mobile app <strong>SBPOS</strong> (Dec 2021 — Apr 2022); implemented <strong>POSKassa Sigma</strong> (May 2021); launched Nextgo N86 (Jul 2022); launched <strong>American Express</strong> acquiring.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <h3>Early experience</h3>
+          <div class="period">(in acquiring since 2011)</div>
+          <ul>
+            <li>Payment system integrations; launched <strong>American Express</strong> acquiring.</li>
+            <li>Implemented 3DS, CoF, recurring payments, <strong>e-pos</strong> and split‑payments.</li>
+            <li>Operational risk management and process optimization.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <h2 class="lang-ru active">Ключевые проекты</h2>
+      <h2 class="lang-en">Key projects</h2>
+
+      <div class="lang-ru active portfolio" aria-label="Ключевые проекты">
+        <div class="p-item" style="background-image:url('project-migration.jpg')" data-img="project-migration.jpg" data-title="Миграция процессинга" data-desc="Организовал проект миграции сети АТМ и АДМ на новый процессинг; снизил ежегодные расходы на процессинг более чем на 30%.">
+          <div class="overlay"><h5>Миграция процессинга АТМ</h5></div>
+        </div>
+
+        <div class="p-item" style="background-image:url('project-power-bi.jpg')" data-img="project-power-bi.jpg" data-title="KPI-дашборд" data-desc="Внедрил Power BI‑дашборд для мониторинга доступности сети, CSI и финансовых KPI.">
+          <div class="overlay"><h5>KPI-дашборд для сети АТМ</h5></div>
+        </div>
+
+        <div class="p-item" style="background-image:url('project-amex.jpg')" data-img="project-amex.jpg" data-title="Эквайринг American Express" data-desc="Интеграция и запуск эквайринга AmEx: переговоры, интеграция, тарификация, обучение.">
+          <div class="overlay"><h5>Эквайринг American Express</h5></div>
+        </div>
+
+        <div class="p-item" style="background-image:url('project-sbpos.jpg')" data-img="project-sbpos.jpg" data-title="Мобильное приложение SBPOS" data-desc="Руководил реализацией SBPOS (дек 2021 — апр 2022): смартфон на Android как POS для юр. лиц и ИП; снижение затрат на оборудование.">
+          <div class="overlay"><h5>Мобильное приложение SBPOS</h5></div>
+        </div>
+      </div>
+
+      <div class="lang-en portfolio">
+        <div class="p-item" style="background-image:url('project-migration.jpg')" data-img="project-migration.jpg" data-title="Processing migration" data-desc="Led migration of ATM/ADM network to a new processing center; reduced annual processing costs by >30%.">
+          <div class="overlay"><h5>Processing migration (ATMs)</h5></div>
+        </div>
+
+        <div class="p-item" style="background-image:url('project-power-bi.jpg')" data-img="project-power-bi.jpg" data-title="Power BI dashboard" data-desc="Implemented an interactive Power BI dashboard for availability, CSI and financial KPIs.">
+          <div class="overlay"><h5>KPI dashboard for ATM network</h5></div>
+        </div>
+
+        <div class="p-item" style="background-image:url('project-amex.jpg')" data-img="project-amex.jpg" data-title="American Express acquiring" data-desc="Technical integration and launch of AmEx acquiring: negotiations, pricing setup and training.">
+          <div class="overlay"><h5>American Express acquiring</h5></div>
+        </div>
+
+        <div class="p-item" style="background-image:url('project-sbpos.jpg')" data-img="project-sbpos.jpg" data-title="SBPOS mobile app" data-desc="Led SBPOS implementation (Dec 2021 — Apr 2022): Android smartphone as POS for businesses; reduced equipment costs.">
+          <div class="overlay"><h5>SBPOS mobile app</h5></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="lang-ru active">Образование и курсы</h2>
+      <h2 class="lang-en">Education &amp; courses</h2>
+
+      <div class="lang-ru active timeline">
+        <div class="item"><h4>Экономист‑менеджер, <span class="company">Белорусский государственный университет</span></h4><div class="period">2007</div></div>
+        <div class="item"><h4>Английский язык (переводчик), <span class="company">Минский государственный лингвистический университет</span></h4><div class="period">2009</div></div>
+        <div class="item"><h4>American Express — Acquiring Training</h4><div class="period">2012</div></div>
+        <div class="item"><h4>ChatGPT and other neural networks, <span class="company">Академия BELHARD</span></h4><div class="period">2024</div></div>
+        <div class="item"><h4>Power BI for Beginners, <span class="company">Coursera Project Network</span></h4><div class="period">2025</div></div>
+        <div class="item"><h4>Python for Everybody Specialization, <span class="company">University of Michigan (Coursera)</span></h4><div class="period">2025</div></div>
+      </div>
+
+      <div class="lang-en timeline">
+        <div class="item"><h4>Economist‑manager, <span class="company">Belarusian State University</span></h4><div class="period">2007</div></div>
+        <div class="item"><h4>English (translator), <span class="company">Minsk State Linguistic University</span></h4><div class="period">2009</div></div>
+        <div class="item"><h4>American Express — Acquiring Training</h4><div class="period">2012</div></div>
+        <div class="item"><h4>ChatGPT and other neural networks, <span class="company">BELHARD Academy</span></h4><div class="period">2024</div></div>
+        <div class="item"><h4>Power BI for Beginners, <span class="company">Coursera Project Network</span></h4><div class="period">2025</div></div>
+        <div class="item"><h4>Python for Everybody Specialization, <span class="company">University of Michigan (Coursera)</span></h4><div class="period">2025</div></div>
+      </div>
+    </section>
+
+    <!-- CONFERENCES -->
+    <section class="section conferences">
+      <h2 class="lang-ru active">Участие в конференциях</h2>
+      <h2 class="lang-en">Conferences</h2>
+
+      <div class="lang-ru active">
+        <ul>
+          <li>ПЛАС форум «Платежный бизнес», Москва — 2021</li>
+          <li>2‑й Международный ПЛАС форум «Финтех без границ. Цифровая Евразия», Алматы — 2021</li>
+          <li>ПЛАС форум «Банки и ритейл», Ташкент — 2022</li>
+        </ul>
+      </div>
+
+      <div class="lang-en">
+        <ul>
+          <li>PLAC Forum "Payment Business", Moscow — 2021</li>
+          <li>2nd International PLAC Forum "Fintech without borders. Digital Eurasia", Almaty — 2021</li>
+          <li>PLAC Forum "Banks &amp; Retail", Tashkent — 2022</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section">
+      <h2 class="lang-ru active">Языки</h2>
+      <h2 class="lang-en">Languages</h2>
+
+      <div class="lang-ru active">
+        <div class="skills" style="margin-top:10px">
+          <span class="tag">Русский — родной</span>
+          <span class="tag">Английский — Intermediate (B1)</span>
+          <span class="tag">Грузинский — Beginner</span>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        <div class="skills" style="margin-top:10px">
+          <span class="tag">Russian — Native</span>
+          <span class="tag">English — Intermediate (B1)</span>
+          <span class="tag">Georgian — Beginner</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBIES (OPEN) -->
+    <section class="section hobbies">
+      <h2 class="lang-ru active">Хобби и увлечения</h2>
+      <h2 class="lang-en">Hobbies &amp; interests</h2>
+
+      <div class="lang-ru active">
+        <div class="skills" style="margin-top:10px">
+          <span class="tag">Автоматизация и prototyping (Python)</span>
+          <span class="tag">Power BI и отчётность</span>
+          <span class="tag">Выпечка хлеба</span>
+          <span class="tag">Жонглирование</span>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        <div class="skills" style="margin-top:10px">
+          <span class="tag">Automation &amp; prototyping (Python)</span>
+          <span class="tag">Power BI &amp; reporting</span>
+          <span class="tag">Baking bread</span>
+          <span class="tag">Juggling</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section" style="text-align:center">
+      <h2 class="lang-ru active">Свяжитесь со мной</h2>
+      <h2 class="lang-en">Contact</h2>
+
+      <div class="contacts">
+        <a class="btn" href="tel:+375292764468">+375 29 276 4468</a>
+        <a class="btn" href="mailto:asnovitskiy.acq@gmail.com">asnovitskiy.acq@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/алексей-новицкий-9799a5123/" target="_blank">LinkedIn</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="lang-ru active">© Алексей Новицкий</div>
+      <div class="lang-en">© Alexey Novitsky</div>
+    </footer>
+  </div>
+
+  <!-- modal for portfolio -->
+  <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;z-index:999;padding:16px">
+    <div style="background:var(--card);padding:18px;border-radius:10px;max-width:820px;width:100%;position:relative">
+      <button id="modal-close" style="position:absolute;right:12px;top:8px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer">×</button>
+      <img id="modal-img" src="" alt="" style="width:100%;height:auto;border-radius:8px;margin-bottom:10px">
+      <h3 id="modal-title" style="color:var(--accent);margin-bottom:6px"></h3>
+      <p id="modal-desc" style="color:var(--muted)"></p>
+    </div>
+  </div>
+
+  <script>
+    // language toggle using classes .active
+    const btnRu = document.getElementById('btn-ru');
+    const btnEn = document.getElementById('btn-en');
+
+    function setLanguage(lang) {
+      const ruEls = document.querySelectorAll('.lang-ru');
+      const enEls = document.querySelectorAll('.lang-en');
+
+      if (lang === 'ru') {
+        ruEls.forEach(e => e.classList.add('active'));
+        enEls.forEach(e => e.classList.remove('active'));
+        btnRu.classList.remove('inactive'); btnRu.setAttribute('aria-pressed','true');
+        btnEn.classList.add('inactive'); btnEn.setAttribute('aria-pressed','false');
+      } else {
+        ruEls.forEach(e => e.classList.remove('active'));
+        enEls.forEach(e => e.classList.add('active'));
+        btnEn.classList.remove('inactive'); btnEn.setAttribute('aria-pressed','true');
+        btnRu.classList.add('inactive'); btnRu.setAttribute('aria-pressed','false');
+      }
+    }
+
+    btnRu.addEventListener('click', () => setLanguage('ru'));
+    btnEn.addEventListener('click', () => setLanguage('en'));
+
+    // set default language RU
+    setLanguage('ru');
+
+    // Portfolio modal
+    document.querySelectorAll('.p-item').forEach(item=>{
+      item.addEventListener('click', ()=>{
+        const img = item.dataset.img || '';
+        const title = item.dataset.title || '';
+        const desc  = item.dataset.desc || '';
+        document.getElementById('modal-img').src = img;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-desc').textContent = desc;
+        document.getElementById('modal').style.display = 'flex';
+      });
+    });
+    document.getElementById('modal-close').addEventListener('click', ()=>{ document.getElementById('modal').style.display = 'none' });
+    document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id === 'modal') document.getElementById('modal').style.display = 'none' });
+
+    // Typing animation for RU and EN job titles
+    function TypingEffect(elementId, words, typeSpeed = 90, deleteSpeed = 40, pause = 1000) {
+      const el = document.getElementById(elementId);
+      let wordIndex = 0, charIndex = 0, isDeleting = false;
+      function tick() {
+        const word = words[wordIndex];
+        const part = word.substring(0, charIndex);
+        el.innerHTML = part + '<span class="cursor"></span>';
+        if (!isDeleting && charIndex < word.length) {
+          charIndex++;
+          setTimeout(tick, typeSpeed);
+        } else if (isDeleting && charIndex > 0) {
+          charIndex--;
+          setTimeout(tick, deleteSpeed);
+        } else {
+          isDeleting = !isDeleting;
+          if (!isDeleting) { wordIndex = (wordIndex + 1) % words.length; }
+          setTimeout(tick, pause);
+        }
+      }
+      tick();
+    }
+
+    // RU titles
+    TypingEffect('job-title-ru', [
+      "Руководитель направлений эквайринга",
+      "Эксперт по платежной инфраструктуре",
+      "Product Owner",
+      "Project Manager"
+    ], 80, 35, 900);
+
+    // EN titles
+    TypingEffect('job-title-en', [
+      "Head of Acquiring & Payment Infrastructure",
+      "Payment Infrastructure Expert",
+      "Product Owner",
+      "Project Manager"
+    ], 80, 35, 900);
+  </script>
+
+
+</body></html>
